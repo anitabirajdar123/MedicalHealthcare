@@ -1,0 +1,21 @@
+CREATE TABLE patients (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    patient_number VARCHAR(100) NOT NULL UNIQUE,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    date_of_birth DATE,
+    gender VARCHAR(50),
+    blood_group VARCHAR(20),
+    phone VARCHAR(50),
+    email VARCHAR(255),
+    address VARCHAR(500),
+    emergency_contact_name VARCHAR(100),
+    emergency_contact_phone VARCHAR(50),
+    insurance_number VARCHAR(100),
+    allergies VARCHAR(500),
+    medical_history VARCHAR(1000),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    hospital_id UUID NOT NULL REFERENCES hospitals(id) ON DELETE RESTRICT,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

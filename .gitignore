@@ -1,0 +1,31 @@
+# Maven / build output
+target/
+*.jar
+*.war
+*.class
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+*.env
+application-local.yml
+application-secret.yml
+
+# Docker volumes
+postgres_data/

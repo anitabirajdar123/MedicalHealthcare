@@ -1,0 +1,10 @@
+CREATE TABLE ipd_admissions (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    patient_id UUID NOT NULL REFERENCES patients(id) ON DELETE RESTRICT,
+    ward VARCHAR(100),
+    bed_number VARCHAR(100),
+    admission_date DATE,
+    status VARCHAR(50) NOT NULL DEFAULT 'ADMITTED',
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

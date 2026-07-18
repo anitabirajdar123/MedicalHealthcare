@@ -1,0 +1,10 @@
+CREATE TABLE emr_visits (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    appointment_id UUID NOT NULL REFERENCES appointments(id) ON DELETE RESTRICT,
+    symptoms VARCHAR(1000),
+    diagnosis VARCHAR(1000),
+    vitals VARCHAR(1000),
+    notes VARCHAR(2000),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
