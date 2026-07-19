@@ -39,6 +39,19 @@ app:
     secret: ${JWT_SECRET:change-me-in-production}
     access-token-expiration-ms: 900000
     refresh-token-expiration-ms: 604800000
+  notifications:
+    dispatch-enabled: ${NOTIFICATIONS_DISPATCH_ENABLED:true}
+    dispatch-interval-ms: 15000
+    batch-size: 50
+    max-attempts: 5
+    retry-backoff-seconds: 60
+    max-backoff-seconds: 3600
+    email-from: ${NOTIFICATIONS_EMAIL_FROM:no-reply@medicalhealth.local}
+    # No gateway credentials are configured; these channels log instead of sending.
+    # Set to false only once the corresponding provider integration is implemented.
+    sms-simulated: ${NOTIFICATIONS_SMS_SIMULATED:true}
+    whatsapp-simulated: ${NOTIFICATIONS_WHATSAPP_SIMULATED:true}
+    push-simulated: ${NOTIFICATIONS_PUSH_SIMULATED:true}
 
 management:
   endpoints:
