@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -29,4 +30,11 @@ public class Billing {
 
     @Column(nullable = false)
     private String status;
+
+    /**
+     * Maps the {@code created_at} column that has existed since V10 but was previously unmapped.
+     * Without it, revenue cannot be reported over a period.
+     */
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt = Instant.now();
 }
