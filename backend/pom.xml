@@ -90,6 +90,16 @@
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
+        <!-- Dashboard caching. Caffeine provides a real write TTL, which the default simple
+             cache manager cannot express; see CacheConfig for the Redis trade-off. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+        </dependency>
         <!-- Report exports: Excel via POI, PDF via OpenPDF (LGPL/MPL, unlike iText 5's AGPL). -->
         <dependency>
             <groupId>org.apache.poi</groupId>
